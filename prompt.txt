@@ -1,0 +1,96 @@
+"""
+************************************************ GENERACIÓN DEL PROGRAMA CON COPILOT ************************************************
+
+// Rol:
+Asumí el rol de programador senior en python.
+
+// Resultado:
+Quiero que desarroles un programa de gestion empleados en Python, que muestre un menú interactivo visual. 
+El resultado de este programa debe ser un CRUD y permitir al usuario:
+
+1. Crear empleado: debe solicitar al usuario ingresar Nombre, edad, género, telefono (largo de 10, solo numeros) y Email (tiene que tener @ y .com)  
+2. Buscar empleado: (Opción para buscar un contacto por cualquiera de estos campos (nombre, teléfono, email). En caso de no encontrarlo, se mostrará la lista total de empleados.
+3. Actualizar empleado (mostrar un submenu con las opciones:
+    1. Datos personales (no debe pedir todos los datos, sino mostrar un menu de cual dato desea modificar (nombre, edad, genero, telefono o email)).
+    2. Datos laborales (permitir modificar: 1. Puesto, 2. Salario). Validar datos y pedir confirmación),
+4. Eliminar empleado (pedir confirmacion)).
+5. Generación automática de empleados: (crea empleados con nombre, edad, genero, telefono, mail, puesto y salario aleatorios que estén validados). Para eso se deberá solicitar al usuario cuántos empleados desea generar. Pedir confirmación antes de realizar la creación.
+3. Mostrar lista empleados: (se mostrará la lista total de empleados con TODOS sus datos)
+4. Generación de gráficos: Esta opción deberá generar 4 gráficos por separado, y un quinto gráfico, este último deberá contener los 4 gráficos anteriores en uno solo.
+    1. Gráfico de barras (horizontales) para las edades por puestos
+    2. Gráfico lineal para los puestos y sus salarios
+    3. Gráfico de torta para los generos
+    4. Gráfico de barras verticales para las edades
+    - En cada gráfico debe haber un botón para exportar ese gráfico a un archivo PNG. También un botón en la pantalla combinada para exportar los cuatro gráficos como cuatro PNG separados o como un solo PNG combinado.
+5. Guardar agenda: guardar la lista de empleados en un archivo json llamado (List_Empleados.json), debe pedir confirmación antes.
+6. Recuperar ultima agenda guardada: Se cargará la última agenda guardada, debe pedir confirmación antes.
+7. Salir: debe pedir confirmación antes.
+
+// Contexto / requisitos técnicos importantes:
+- Manejo de errores robusto en todas las operaciones (validación de inputs, manejo de I/O, integridad del JSON).
+- Incluir manejo de casos extremos: archivo JSON inexistente, JSON corrupto, permisos de escritura, exportación fallida de PNG, entradas duplicadas, búsqueda sin resultados, etc.
+- Incluir logs (a un archivo `agenda.log`) con niveles (INFO/WARNING/ERROR) para eventos importantes y errores.
+- Límite configurable de resultados por página para la vista de todos los contactos.
+- Documentar cada linea del programa
+- Entorno: La interfaz debe usar un menú listado a la izquierda y diseño de escritorio (por ejemplo Tkinter, PyQt, o similar). No usar entorno web.
+- Cada gráfica debe dibujarse con matplotlib y cada gráfico debe disponer de un botón para exportarlo como PNG.
+- El código entregado debe ser un solo archivo `.py` ejecutable (o un paquete pequeño con instrucciones) listo para ejecutar.
+
+- El archivo JSON debe seguir este esquema sugerido por defecto (puedes ampliarlo):
+
+
+{
+    "id": "1000",
+    "full_name": "Nombre",
+    "age": "10",
+    "gender": "Masculino" o "Femenino",
+    "phone": "+54-11-XXXXXXXX",
+    "email": "ejemplo@dominio.com",
+    "position": "Ventas",
+    "salary": "5000",
+},
+
+...
+
+
+- Validar formatos (teléfono, email, salario, etc).
+- No usar bases de datos externas — solo JSON plano.
+- Crea una opción para importar/exportar toda la agenda a/desde un archivo JSON adicional.
+- Explica **línea por línea** el código en un bloque de comentarios o en un archivo `EXPLICACION.md`.
+- Prioriza la simplicidad para el usuario novato pero mantén buenas prácticas: separación de responsabilidades, manejo de excepciones, logging, docstrings, y typing (anotaciones de tipos).
+- Si usas librerías externas (por ejemplo `PyQt6` o `matplotlib`), indica la versión exacta en el README y ejemplos de comandos `pip install`.
+- Devuélveme **el código completo** listo para ejecutar, seguido del README con los pasos de instalación y uso.
+- Sé estrictamente didáctico: recuerda que la audiencia son programadores sin experiencia.
+- Ten en cuenta accesibilidad básica: textos legibles, botones identificables y validaciones fáciles de entender.
+- Evita dependencias innecesarias; justifica si incluyes alguna librería pesada.
+- Compatible con Python 3.10+.
+
+// Entregables esperados (criterios de aceptación):
+1. Código fuente (archivo(s) `.py`) limpio, modular y comentado.
+2. README en el mismo mensaje o archivo que documente:
+ - Paso a paso de instalación de todo lo necesario (por ejemplo crear virtualenv, `pip install` dependencias con la versión exacta).
+ - Cómo ejecutar la aplicación.
+ - Ejemplos de uso: crear empleado, buscar, generar 50 empleados de prueba, generar y exportar gráficos.
+3. Archivo JSON de ejemplo (`empleados_ejemplo.json`) con al menos 20 contactos generados.
+4. Código que, al ejecutarlo, abra la ventana principal y todas las funciones operativas.
+
+
+// Objetivo:
+Guardar la información en un archivo JSON para poder generar 4 gráficos por separado para su análisis y posterior toma de decisiones. Ofrecer la opción de ver los 4 gráficos en una sola pantalla para comparación visual.
+
+// Audiencia:
+Este proyecto irá dirigido a programadores sin experiencia. Por lo tanto el código debe incluir:
+- Explicación paso a paso de cada instrucción **línea por línea** (comentarios y además un documento/README dentro del mismo output explicando cada bloque).
+- Comentarios de documentación (docstrings) explicando el propósito de cada función, sus parámetros y valor de retorno.
+- Mensajes de interfaz claros y amigables.
+
+
+************************************************ REFINAMIENTOS ************************************************
+
+1. Quiero que corrijas este error de paginación: Al pasar de páginas se van creando nuevos botones que se superponen a los ya existentes
+2. Ahora quiero validar que no se muestre ningún gráfico si no hay empleados cargados
+3. Quiero modificar este grafico para que sea un grafico lineal que muestre los salarios y los puestos
+4. Modifica este bloque de código para que al no encontrar empleados, muestre la lista completa de empleados_ejemplo
+5. Agregar validación que confirme si el usuario quiere sobreescribir el gráfico ya existente
+6. Quiero darle algo de color al proyecto y cambiar la fuente a una más suave y relajada
+7. Necesito que comentes el siguiente código sin modificarlo, los comentarios dentro del codigo, por función usando docstrings y en español académico claro.
